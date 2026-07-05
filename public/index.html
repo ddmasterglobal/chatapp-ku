@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ChatApp — Chat Real-time</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- PWA: supaya bisa "Ditambahkan ke Layar Utama" seperti aplikasi -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00a884">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ChatApp">
+</head>
+<body>
+
+<!-- ===== AUTH SCREEN ===== -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-wrap">
+    <div class="auth-brand">
+      <div class="brand-badge">💬</div>
+      <h1>ChatApp</h1>
+      <p class="brand-tagline">Ngobrol real-time, di mana saja, kapan saja.</p>
+      <ul class="brand-features">
+        <li><span class="feat-icon">⚡</span> Pesan terkirim &amp; dibaca instan</li>
+        <li><span class="feat-icon">🔒</span> Password kamu di-enkripsi aman</li>
+        <li><span class="feat-icon">🌙</span> Mode gelap &amp; terang</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Masuk</button>
+        <button class="auth-tab" data-tab="register">Daftar</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="field-group">
+          <input type="text" id="loginUsername" placeholder=" " autocomplete="username" required>
+          <label for="loginUsername">Username</label>
+        </div>
+        <div class="field-group">
+          <input type="password" id="loginPassword" placeholder=" " autocomplete="current-password" required>
+          <label for="loginPassword">Password</label>
+        </div>
+        <button type="submit"><span>Masuk</span></button>
+        <div class="auth-error" id="loginError"></div>
+      </form>
+
+      <form id="registerForm" class="auth-form" style="display:none;">
+        <div class="avatar-picker" id="avatarPickerWrap" title="Klik untuk pilih foto profil">
+          <div class="avatar-preview" id="avatarPreview">
+            <span class="avatar-preview-plus">+</span>
+          </div>
+          <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
+          <span class="avatar-picker-label">Foto profil (opsional)</span>
+        </div>
+        <div class="field-group">
+          <input type="text" id="registerUsername" placeholder=" " autocomplete="username" required>
+          <label for="registerUsername">Pilih username</label>
+        </div>
+        <div class="field-group">
+          <input type="password" id="registerPassword" placeholder=" " autocomplete="new-password" required>
+          <label for="registerPassword">Buat password</label>
+        </div>
+        <button type="submit"><span>Daftar</span></button>
+        <div class="auth-error" id="registerError"></div>
+      </form>
+
+      <p class="auth-hint">Daftar dengan username apa saja, lalu bagikan username itu ke lawan bicaramu supaya kalian bisa saling menemukan di daftar kontak.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div class="app" id="app" style="display:none;">
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <label class="my-avatar-wrap" id="myAvatarWrap" title="Klik untuk ganti foto profil">
+        <div class="avatar my-avatar" id="myAvatar"></div>
+        <span class="avatar-edit-badge">✎</span>
+        <input type="file" id="myAvatarFileInput" accept="image/*" style="display:none;">
+      </label>
+      <div class="my-name" id="myName"></div>
+      <div class="header-icons">
+        <button class="icon-btn" id="themeToggle" title="Ganti tema">🌙</button>
+        <button class="icon-btn" id="logoutBtn" title="Keluar">⏻</button>
+      </div>
+    </div>
+    <div class="search-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Cari kontak">
+      </div>
+    </div>
+    <div class="chat-list" id="chatList"></div>
+  </div>
+
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header" id="chatHeader" style="display:none;">
+      <button class="icon-btn back-btn" id="backBtn">←</button>
+      <div class="avatar" id="headerAvatar"></div>
+      <div class="contact-meta">
+        <div class="chat-name" id="headerName"></div>
+        <div class="status" id="headerStatus"></div>
+      </div>
+    </div>
+
+    <div class="messages-area" id="messagesArea"></div>
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-illustration">💬</div>
+      <div class="empty-title">ChatApp Web</div>
+      <div class="empty-sub">Pilih kontak di sebelah kiri untuk mulai mengobrol secara real-time.</div>
+    </div>
+
+    <div class="input-bar" id="inputBar" style="display:none;">
+      <button class="icon-btn" id="emojiBtn">😊</button>
+      <button class="icon-btn" id="attachBtn">📎</button>
+      <input type="file" id="fileInput" accept="image/*" style="display:none;">
+      <div class="input-wrap">
+        <input type="text" id="msgInput" placeholder="Ketik pesan" autocomplete="off">
+      </div>
+      <button class="send-btn" id="sendBtn">➤</button>
+    </div>
+
+    <div class="emoji-picker" id="emojiPicker"></div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
